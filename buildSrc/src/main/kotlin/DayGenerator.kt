@@ -69,8 +69,7 @@ object DayGenerator {
     // Update settings.gradle.kts
     val settings = path.resolve("settings.gradle.kts")
     val lines = Files.readAllLines(settings)
-    lines[lines.size - 2] = lines[lines.size - 2] + ","
-    lines[lines.size - 1] = """  "day$next""""
+    lines[lines.size - 1] = """  "day$next","""
     lines.add("       )")
     Files.write(settings, lines)
   }
