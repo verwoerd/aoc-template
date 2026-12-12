@@ -1,0 +1,12 @@
+[versions]
+kotestVersion="6.2.5"
+coroutineVersion="1.11.0"
+
+[libraries]
+kotest-junit  ={module = "io.kotest:kotest-runner-junit5", version.ref = "kotestVersion"}
+kotest-assert = {module = "io.kotest:kotest-assertions-core", version.ref = "kotestVersion"}
+kotest-property = {module =  "io.kotest:kotest-property", version.ref = "kotestVersion"}
+coroutines = {module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutineVersion"}
+
+[bundles]
+kotest = ["kotest-junit", "kotest-assert", "kotest-property"]

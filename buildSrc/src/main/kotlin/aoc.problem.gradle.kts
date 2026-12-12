@@ -1,3 +1,5 @@
+import gradle.kotlin.dsl.accessors._208ce83d4161e7c90ce1b1ed826bef34.implementation
+
 plugins {
   id("aoc.kotlin")
   application
@@ -6,11 +8,13 @@ plugins {
 val year: String = project.property("year") as String
 val day : String = project.name.takeLast(2).dropWhile { it == '0' }
 val session: String = extra["aoc.session"]?.toString() ?: ""
-val coroutineVersion: String = project.property("version") as String
-val implementation= project.configurations.implementation
+
+val implementation= configurations.implementation
+val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")
+
 dependencies {
   implementation(project(":shared"))
-  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutineVersion")
+  implementation(libs.findLibrary("coroutines").get())
 }
 
 tasks {

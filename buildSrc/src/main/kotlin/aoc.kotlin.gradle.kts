@@ -5,15 +5,14 @@ plugins {
 repositories {
   mavenCentral()
 }
-val kotestVersion: String = project.property("kotestVersion") as String
-val implementation= project.configurations.implementation
+
+val implementation= configurations.implementation
+val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")
 
 dependencies {
   implementation(kotlin("stdlib-jdk8"))
   implementation(kotlin("reflect"))
-  implementation("io.kotest:kotest-runner-junit5:$kotestVersion")
-  implementation("io.kotest:kotest-assertions-core:$kotestVersion")
-  implementation("io.kotest:kotest-property:$kotestVersion")
+  implementation(libs.findBundle("kotest").get())
 }
 
 kotlin {
