@@ -1,10 +1,12 @@
+@file:Suppress("unused")
+
 import kotlin.math.abs
 
 /**
  * @author verwoerd
  * @since 3-12-2019
  */
-data class Coordinate(val x: Int, val y: Int) : Comparable<Coordinate> {
+value class Coordinate(val x: Int, val y: Int) : Comparable<Coordinate> {
   override fun compareTo(other: Coordinate): Int = when (val result = y.compareTo(other.y)) {
     0 -> x.compareTo(other.x)
     else -> result
@@ -18,9 +20,8 @@ data class Coordinate(val x: Int, val y: Int) : Comparable<Coordinate> {
   operator fun div(other: Coordinate): Coordinate = Coordinate(x / other.x, y / other.y)
   infix fun plusY(i: Number): Coordinate = plus(Coordinate(0, i.toInt()))
   infix fun plusX(i: Number): Coordinate = plus(Coordinate(i.toInt(), 0))
-  fun mod(other: Coordinate): Coordinate  = Coordinate(x.mod(other.x), y.mod(other.y))
+  fun mod(other: Coordinate): Coordinate = Coordinate(x.mod(other.x), y.mod(other.y))
 }
-
 
 val xIncrement = Coordinate(1, 0)
 val yIncrement = Coordinate(0, 1)
@@ -39,10 +40,10 @@ fun <V> Map<Coordinate, V>.yRange() = keys.minByOrNull { it.y }!!.y to keys.maxB
 fun <V> Map<Coordinate, V>.xRange() = keys.minByOrNull { it.x }!!.x to keys.maxByOrNull { it.x }!!.x
 
 fun <V> Map<Coordinate, V>.printMap(seperater: String = "", transform: (V?) -> CharSequence) {
-  val (xStart, xEnd) = xRange()
-  val (yStart, yEnd) = yRange()
-  println((yStart..yEnd).joinToString("\n") {y ->
-    (xStart..xEnd).joinToString(seperater) {x-> "${transform(get(Coordinate(x,y)))}" }
+  val [xStart, xEnd] = xRange()
+  val [yStart, yEnd] = yRange()
+  println((yStart..yEnd).joinToString("\n") { y ->
+    (xStart..xEnd).joinToString(seperater) { x -> "${transform(get(Coordinate(x, y)))}" }
   })
 }
 
@@ -65,7 +66,7 @@ fun adjacentCircularCoordinates(origin: Coordinate) = sequenceOf(
 )
 
 fun Coordinate.isInRange(start: Coordinate, endInclusive: Coordinate) =
-  x >= start.x && y >= start.x && x <= endInclusive.x && y <= endInclusive.y
+  x >= start.x && y >= start.y && x <= endInclusive.x && y <= endInclusive.y
 
 enum class FourDirections(private val direction: Coordinate) {
   DOWN(Coordinate(0, -1)),
@@ -125,4 +126,31 @@ enum class FourDirectionFlipped(private val direction: Coordinate) {
     LEFT -> RIGHT
     RIGHT -> LEFT
   }
+}
+
+
+fun <V> Map<Coordinate, V>.getRange(): CoordinateRange {
+  val [xStart, xEnd] = xRange()
+  val [yStart, yEnd] = yRange()
+  return CoordinateRange(xStart, yStart, xEnd, yEnd)
+}
+
+value class CoordinateRange(
+  val xStart: Int,
+  val yStart: Int,
+  val xEnd: Int,
+  val yEnd: Int,
+) {
+  val xRange
+    get() = xStart..xEnd
+  val yRange
+    get() = yStart..yEnd
+  val width: Int
+    get() = xEnd - xStart + 1
+  val height: Int
+    get() = yEnd - yStart + 1
+
+  fun getIndex(c: Coordinate) = (c.x - xStart) + (c.y - yStart) * width
+
+  operator fun contains(c: Coordinate) = c.x in xRange && c.y in yRange
 }
